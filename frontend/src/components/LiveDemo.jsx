@@ -3,7 +3,7 @@ import TvStage from '../menu/TvStage';
 import WebMenu from '../menu/WebMenu';
 import StaffScreen, { STATUS } from './StaffScreen';
 
-// The live demo on the front page and on /square: the sample shops
+// The live demo on the front page: the sample shops
 // (backend app/sample.py), drawn by the same TV, website and staff-phone
 // code shops get. Taps on the demo phone change the demo TV and website
 // beside it, in this browser only: nothing is saved.

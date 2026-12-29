@@ -75,7 +75,7 @@ def site_info(request: Request, db: Session = Depends(get_db)):
     from app import square
     from app.sample import sample_list, sample_menu_id
     # square_available: whether a shop can connect Square here yet. The
-    # front page says "Coming soon" until it is, so it can't promise the
+    # front page names Square only once it is, so it can't promise the
     # connection before it's switched on.
     # private / locked: app/access.py. A locked browser isn't told where the
     # sample shops are, since the pages that show them are shut to it.

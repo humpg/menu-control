@@ -1,6 +1,11 @@
 // What Free and Pro include, for the Plan page and the front page. The
 // rules themselves are in backend app/billing.py; keep these in step.
-export const FREE_FEATURES = [
+//
+// `square` is whether Square can be connected here (square_available in
+// /api/site-info). The Square connection is part of Free, but it is only
+// listed where it can actually be used, so the list never offers something
+// that isn't switched on.
+export const freeFeatures = (square) => [
   'The whole menu editor: sizes, allergens, calories, tags',
   'Sold out, coming soon, hidden and featured',
   'One location and up to two screens',
@@ -8,7 +13,7 @@ export const FREE_FEATURES = [
   'Staff phones: a link and a PIN, no accounts',
   'Look: colors, fonts, text size, your logo',
   'Text and picture slides',
-  'The Square connection: items, prices, sold-out marks, photos and allergens',
+  ...(square ? ['The Square connection: items, prices, sold-out marks, photos and allergens'] : []),
   'Today’s menu as an Instagram story picture, to share or download',
 ];
 

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { session } from '../lib/api';
 import WebMenu from '../menu/WebMenu';
 import LiveDemo, { shownTo, useSite } from '../components/LiveDemo';
-import { FREE_FEATURES, PRICE, PRO_FEATURES, priceLine } from '../lib/plans';
+import { PRICE, PRO_FEATURES, freeFeatures, priceLine } from '../lib/plans';
 
 // The front page. The demo in the middle is the live sample shop
 // (components/LiveDemo.jsx).
@@ -216,7 +216,7 @@ const SCREEN_OPTIONS = [
 ];
 
 // Free and Pro (backend app/billing.py).
-function Pricing({ signedIn }) {
+function Pricing({ signedIn, square }) {
   const card = 'bg-white rounded-2xl shadow-sm p-6 flex flex-col';
   return (
     <section id="pricing" className="max-w-4xl mx-auto px-5 py-12">
@@ -227,7 +227,7 @@ function Pricing({ signedIn }) {
         <div className={`${card} border border-line`}>
           <h3 className="font-bold text-lg">Free</h3>
           <div className="mt-1"><span className="text-3xl font-bold">$0</span> <span className="text-muted">for good</span></div>
-          <ul className="text-sm text-ink-soft mt-4 space-y-1.5 list-disc pl-5 flex-1">{FREE_FEATURES.map((f) => <li key={f}>{f}</li>)}</ul>
+          <ul className="text-sm text-ink-soft mt-4 space-y-1.5 list-disc pl-5 flex-1">{freeFeatures(square).map((f) => <li key={f}>{f}</li>)}</ul>
         </div>
         <div className={`${card} border-2 border-ink`}>
           <h3 className="font-bold text-lg">Pro</h3>
@@ -283,7 +283,7 @@ function ScreenOptions() {
 export default function Landing() {
   const signedIn = !!session.get();
   const { info, shops, setShops } = useSite();
-  // Square is only named as working once it can be connected here.
+  // Square is only named once it can be connected here.
   const square = !!info?.square_available;
   // The allergen section always uses the ice cream shop: its flavors carry
   // the most allergens, dyes included. It follows taps on the demo phone.
@@ -339,9 +339,12 @@ export default function Landing() {
               <Source name="From a spreadsheet" badge="Available" tone="bg-ok/10 text-ok">
                 Save it from Excel or Google Sheets as CSV. You see what it found before anything changes.
               </Source>
-              <Source name="From Square" badge={square ? 'Available' : 'Coming soon'} tone={square ? 'bg-ok/10 text-ok' : 'bg-soon/10 text-soon'}>
-                Keep your items in Square? Menu Control {square ? 'follows' : 'will follow'} it: new items, prices and sold-out marks.
-              </Source>
+              {/* Shown only once Square can be connected here: no "Coming soon". */}
+              {square && (
+                <Source name="From Square" badge="Available" tone="bg-ok/10 text-ok">
+                  Keep your items in Square? Menu Control follows it: new items, prices and sold-out marks.
+                </Source>
+              )}
             </Card>
           </div>
         </section>
@@ -369,7 +372,7 @@ export default function Landing() {
           ))}
         </section>
 
-        <Pricing signedIn={signedIn} />
+        <Pricing signedIn={signedIn} square={square} />
       </main>
 
       <footer className="text-center text-sm text-muted py-6 border-t border-line space-x-3">

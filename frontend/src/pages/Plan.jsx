@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
-import { FREE_FEATURES, PRO_FEATURES, priceLine } from '../lib/plans';
+import { PRO_FEATURES, freeFeatures, priceLine } from '../lib/plans';
 import { ProChip } from '../components/Pro';
 
 // The shop's plan, and paying for Pro (backend app/billing.py). Stripe's
@@ -15,6 +15,8 @@ export default function Plan() {
   const qc = useQueryClient();
   const [params, setParams] = useSearchParams();
   const { data: p, isLoading } = useQuery({ queryKey: ['billing'], queryFn: api.billing });
+  // Whether Square can be connected here, so the Free list only names it then.
+  const { data: site } = useQuery({ queryKey: ['site-info'], queryFn: api.siteInfo, staleTime: 5 * 60_000 });
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const [error, setError] = useState('');
@@ -90,7 +92,7 @@ export default function Plan() {
         <section className="bg-white border border-line rounded-card p-4">
           <h2 className="font-bold">Free</h2>
           <p className="text-sm text-muted mb-2">$0, for as long as you like.</p>
-          <ul className="text-sm space-y-1.5 list-disc pl-5">{FREE_FEATURES.map((f) => <li key={f}>{f}</li>)}</ul>
+          <ul className="text-sm space-y-1.5 list-disc pl-5">{freeFeatures(!!site?.square_available).map((f) => <li key={f}>{f}</li>)}</ul>
         </section>
         <section className="bg-white border-2 border-ink rounded-card p-4">
           <h2 className="font-bold">Pro <ProChip className="ml-1" /></h2>
