@@ -8,6 +8,11 @@ a phone, and every screen follows within a few seconds.
 It is free and open source. There is no account to buy and no monthly fee,
 and your menu never leaves your shop.
 
+**See it working:** there is a live demo, with made-up shops, at
+https://menuboard.fly.dev. It shows a little more than a shop's own copy
+includes; [What this version leaves out](#what-this-version-leaves-out)
+lists the difference.
+
 ## What it does
 
 - **The menu.** Sections, items, sizes and prices, tags, allergens, and
