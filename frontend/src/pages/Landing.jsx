@@ -182,11 +182,11 @@ function FdaList() {
   );
 }
 
-// The three ways a screen in the shop can show the menu. What each says
+// The two ways a screen in the shop can show the menu. What each says
 // follows src/lib/displays.js (which TVs have a browser, which sticks need
-// one installed, which can't open web pages) and player/README.md. The
-// player kit isn't built or sold yet, so it says Coming soon and gives no
-// price.
+// one installed, which can't open web pages). Both work today. A third
+// card, for a plug-in player box that was never built, said "Coming soon"
+// and was removed on 2026-12-29: the page lists only what exists.
 function ScreenArt({ kind }) {
   const tv = <><rect x="14" y="8" width="132" height="76" rx="5" fill="#111" /><rect x="20" y="14" width="120" height="64" rx="2" fill="currentColor" opacity=".9" />
     <rect x="30" y="24" width="44" height="5" rx="2.5" fill="#fff" opacity=".9" />
@@ -196,10 +196,6 @@ function ScreenArt({ kind }) {
     <svg viewBox="0 0 160 96" className="w-full h-auto text-ink" aria-hidden>
       {tv}
       {kind === 'stick' && <g><rect x="140" y="58" width="16" height="7" rx="2" fill="#555" /><rect x="148" y="52" width="8" height="19" rx="3" fill="#333" /></g>}
-      {kind === 'pi' && <g>
-        <path d="M146 62 C 152 62, 152 74, 146 78" stroke="#555" strokeWidth="2" fill="none" />
-        <rect x="124" y="76" width="30" height="16" rx="3" fill="#c51a4a" /><circle cx="131" cy="84" r="2" fill="#fff" opacity=".8" />
-      </g>}
       {kind === 'browser' && <g fill="none" stroke="#fff" strokeWidth="1.3" opacity=".9">
         <circle cx="128" cy="26" r="6" /><ellipse cx="128" cy="26" rx="2.6" ry="6" /><path d="M122 26h12" />
       </g>}
@@ -217,10 +213,6 @@ const SCREEN_OPTIONS = [
     works: ['Fire TV Stick or Cube, with Amazon’s Silk Browser', 'Chromecast with Google TV or Google TV Streamer, with a browser from Google Play'],
     note: 'Roku, Apple TV and Vizio SmartCast can’t open web pages. A Roku or Vizio TV still works with one of these sticks plugged in.',
     best: 'Roku, Vizio and older TVs, and monitors.' },
-  { key: 'pi', name: 'The Menu Control player', kicker: 'Plug in and forget', badge: 'Coming soon', tone: 'bg-soon/10 text-soon',
-    lead: 'A small box made for one job. Plug it into the TV’s HDMI port and into power, and it opens your menu full screen by itself, every time.',
-    works: ['No remote, keyboard or browser to set up', 'Joins your Wi-Fi from your phone, or just plug in a network cable', 'Says on screen when the Wi-Fi changes, and how to fix it'],
-    best: 'Wall screens nobody wants to touch again.' },
 ];
 
 // Free and Pro (backend app/billing.py).
@@ -313,14 +305,14 @@ function GetIt() {
 
 function ScreenOptions() {
   return (
-    <section className="max-w-5xl mx-auto px-5 pb-14">
+    <section className="max-w-4xl mx-auto px-5 pb-14">
       <div className="text-xs font-bold uppercase tracking-widest text-muted text-center">The screens in your shop</div>
-      <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-center mt-1">Use the TV you have. Three ways to put your menu on it.</h2>
+      <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-center mt-1">Use the TV you have. Two ways to put your menu on it.</h2>
       <p className="text-center text-ink-soft mt-2 max-w-2xl mx-auto">
         Any TV, monitor or projector works. Each screen pairs the same way: open the address, and type the code it shows into your phone.
         When you add a screen, Menu Control asks what it is and tells you which way fits.
       </p>
-      <div className="grid md:grid-cols-3 gap-4 mt-8">
+      <div className="grid md:grid-cols-2 gap-4 mt-8">
         {SCREEN_OPTIONS.map((o) => (
           <div key={o.key} className="bg-white border border-line rounded-2xl shadow-sm overflow-hidden flex flex-col">
             <div className="bg-paper border-b border-line px-8 pt-6 pb-4"><ScreenArt kind={o.key} /></div>
