@@ -6,7 +6,6 @@ import PrivateGate from './components/PrivateGate';
 // Every page is its own download, so a customer looking at a shop's menu
 // on its website (or a TV) never loads the dashboard's code.
 const Landing = lazy(() => import('./pages/Landing'));
-const ForSquare = lazy(() => import('./pages/ForSquare'));
 const SignUp = lazy(() => import('./pages/SignUp'));
 const SignIn = lazy(() => import('./pages/SignIn'));
 const AppShell = lazy(() => import('./components/AppShell'));
@@ -43,7 +42,6 @@ export default function App() {
     <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={gated(<Landing />)} />
-        <Route path="/square" element={gated(<ForSquare />)} />
         <Route path="/signup" element={<SignUp />} />
         <Route path="/login" element={<SignIn />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />

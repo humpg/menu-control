@@ -1,7 +1,7 @@
 """Keeping the public pages private.
 
 While SITE_ACCESS_CODE is set, the pages that describe the product (the
-front page, /square, the terms and the privacy policy) open only in a
+front page, the terms and the privacy policy) open only in a
 browser that has typed the code, or one where a shop is signed in.
 Everything a shop already uses stays open: sign-in and the dashboard,
 paired screens, website and QR menus, staff phones, and the API they call.
@@ -28,7 +28,7 @@ COOKIE_DAYS = 30
 # The build names each page's file after its source file (Landing.jsx →
 # assets/Landing-<hash>.js). A page put behind PrivateGate in the
 # frontend's App.jsx must be listed here too, or only its door is locked.
-PROTECTED = ("Landing-", "ForSquare-", "LiveDemo-", "Legal-")
+PROTECTED = ("Landing-", "LiveDemo-", "Legal-")
 
 access_limiter = RateLimiter(limit=10, window=15 * 60)
 

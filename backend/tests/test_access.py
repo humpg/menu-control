@@ -8,7 +8,7 @@ from app.main import app
 from conftest import auth, pair_tv, sign_up
 
 CODE = "test-access-code"
-GATED = ("Landing", "ForSquare", "LiveDemo", "Legal")
+GATED = ("Landing", "LiveDemo", "Legal")
 OPEN = ("index", "SignIn", "SignUp", "Tv", "Embed", "StaffPhone", "AppShell")
 
 
@@ -54,12 +54,11 @@ def test_a_code_shuts_the_pages_that_describe_the_product(client, built, monkeyp
     # The door itself, and everything a shop uses, still loads.
     for name in OPEN:
         assert asset(client, name).status_code == 200, name
-    for path in ("/", "/square", "/login", "/tv", "/m/sampleicecrm"):
+    for path in ("/", "/login", "/tv", "/m/sampleicecrm"):
         assert client.get(path).status_code == 200, path
     assert client.get("/api/public/menu/sampleicecrm").status_code == 200
     # Search engines are asked to stay out, except from a shop's own menu.
     assert client.get("/").headers["x-robots-tag"] == "noindex, nofollow"
-    assert client.get("/square").headers["x-robots-tag"] == "noindex, nofollow"
     assert "x-robots-tag" not in client.get("/m/sampleicecrm").headers
     assert "x-robots-tag" not in client.get("/embed/menu/sampleicecrm").headers
 

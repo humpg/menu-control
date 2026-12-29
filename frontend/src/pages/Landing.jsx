@@ -6,9 +6,9 @@ import LiveDemo, { shownTo, useSite } from '../components/LiveDemo';
 import { FREE_FEATURES, PRICE, PRO_FEATURES, priceLine } from '../lib/plans';
 
 // The front page. The demo in the middle is the live sample shop
-// (components/LiveDemo.jsx), which /square shows too.
-// Nothing here says a shop needs no POS: shops that keep their items in
-// Square are who /square is for, and the two pages mustn't argue.
+// (components/LiveDemo.jsx).
+// Nothing here says a shop needs no POS: a shop that keeps its items in
+// Square can connect it, once that is switched on (square_available).
 
 const STEPS = [
   ['Build your menu', 'Start from an ice cream, café, bakery or cheesesteak template, with a section for today’s specials ready to fill. Or start from scratch.'],
@@ -340,8 +340,7 @@ export default function Landing() {
                 Save it from Excel or Google Sheets as CSV. You see what it found before anything changes.
               </Source>
               <Source name="From Square" badge={square ? 'Available' : 'Coming soon'} tone={square ? 'bg-ok/10 text-ok' : 'bg-soon/10 text-soon'}>
-                Keep your items in Square? Menu Control {square ? 'follows' : 'will follow'} it: new items, prices and sold-out marks.{' '}
-                <Link to="/square" className="underline">How it works with Square</Link>
+                Keep your items in Square? Menu Control {square ? 'follows' : 'will follow'} it: new items, prices and sold-out marks.
               </Source>
             </Card>
           </div>
@@ -375,7 +374,6 @@ export default function Landing() {
 
       <footer className="text-center text-sm text-muted py-6 border-t border-line space-x-3">
         <span>Menu Control</span>
-        <Link to="/square" className="underline">For Square sellers</Link>
         <Link to="/terms" className="underline">Terms</Link>
         <Link to="/privacy" className="underline">Privacy</Link>
       </footer>
