@@ -9,6 +9,14 @@ import { PRICE, PRO_FEATURES, freeFeatures, priceLine } from '../lib/plans';
 // (components/LiveDemo.jsx).
 // Nothing here says a shop needs no POS: a shop that keeps its items in
 // Square can connect it, once that is switched on (square_available).
+//
+// The page has two faces. On a site that takes shops it offers sign-up and
+// shows the plans. On a demo site (backend app/demo.py, DEMO_SITE=1) it
+// says the software is free and open source and links to the code, with no
+// sign-up, prices or terms.
+
+// Where the code is published: what the demo's "Get it on GitHub" opens.
+const SOURCE_URL = 'https://github.com/humpg/menu-control';
 
 const STEPS = [
   ['Build your menu', 'Start from an ice cream, café, bakery or cheesesteak template, with a section for today’s specials ready to fill. Or start from scratch.'],
@@ -22,7 +30,7 @@ const FEATURES = [
   ['A QR code on the counter', 'Print a table tent. Customers open your menu, and its allergen filter, on their own phones.'],
   ['Your look', 'Your colors, fonts and logo, the same on every screen.'],
   ['Announcements on a schedule', 'Photos and messages between menu pages, on the days and hours you choose.'],
-  ['Nothing to install', 'It runs in the browser your screen already has. If the internet drops, your in-store menus keep showing.'],
+  ['No app to install on the TV', 'It runs in the browser your screen already has. If the internet drops, your in-store menus keep showing.'],
 ];
 
 function Card({ title, kicker, children }) {
@@ -245,6 +253,64 @@ function Pricing({ signedIn, square }) {
   );
 }
 
+// The demo site's last section, in place of the plans: what a shop gets by
+// running its own copy, what that copy leaves out, and where to get it.
+// It follows the README of the published code (what it does, what this
+// version leaves out, where it stands); keep the two in step.
+const OWN_COPY_HAS = [
+  'The menu: sections, items, sizes and prices, tags and allergens',
+  'Sold out, featured or hidden, for each item',
+  'Screens: any TV, monitor or projector that can open a web page',
+  'Slides between menu pages, on a schedule',
+  'Your look: colors, fonts, text size and your logo',
+  'Staff phones: a link and a PIN',
+  'Your team, by the owner’s invitation',
+];
+const OWN_COPY_LACKS = [
+  'The menu on your website',
+  'The QR code that opens the menu on a customer’s phone, with its allergen filter',
+];
+
+function GetIt() {
+  const card = 'bg-white rounded-2xl shadow-sm p-6 border border-line';
+  const list = 'text-sm text-ink-soft mt-4 space-y-1.5 list-disc pl-5';
+  return (
+    <section id="get-it" className="max-w-4xl mx-auto px-5 py-12">
+      <div className="text-xs font-bold uppercase tracking-widest text-muted text-center">Free and open source</div>
+      <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-center mt-1">No account and no monthly fee. You run your own copy.</h2>
+      <p className="text-center text-ink-soft mt-2 max-w-2xl mx-auto">
+        Menu Control is software you download and run on a computer in your shop, and your menu stays on that computer.
+        This site is a demo of it, with made-up shops.
+      </p>
+      <div className="grid md:grid-cols-2 gap-4 mt-8">
+        <div className={card}>
+          <h3 className="font-bold text-lg">In your shop’s own copy</h3>
+          <ul className={list}>{OWN_COPY_HAS.map((f) => <li key={f}>{f}</li>)}</ul>
+        </div>
+        <div className={card}>
+          <h3 className="font-bold text-lg">Shown here, but not in that copy</h3>
+          <p className="text-sm text-ink-soft mt-4">
+            A shop’s own copy has no address on the internet, so anything a customer’s phone would have to reach is switched off:
+          </p>
+          <ul className={`${list} !mt-2`}>{OWN_COPY_LACKS.map((f) => <li key={f}>{f}</li>)}</ul>
+          <p className="text-sm text-ink-soft mt-3">
+            The code for these is included, but this release doesn’t document or support running it on the internet.
+          </p>
+        </div>
+      </div>
+      <p className="text-center text-sm text-ink-soft mt-6 max-w-2xl mx-auto">
+        <span className="font-semibold text-ink">Where it stands:</span> it works today on an ordinary computer.
+        Running it on a Raspberry Pi hasn’t been tested yet and that guide isn’t written,
+        so treat it as something to try, not something to depend on in your shop.
+      </p>
+      <div className="text-center mt-6">
+        <a href={SOURCE_URL} className="btn btn-primary">Get it on GitHub</a>
+        <p className="text-xs text-muted mt-3">The setup steps are in the README there. Free to use, copy and change under the AGPL-3.0 licence.</p>
+      </div>
+    </section>
+  );
+}
+
 function ScreenOptions() {
   return (
     <section className="max-w-5xl mx-auto px-5 pb-14">
@@ -285,20 +351,32 @@ export default function Landing() {
   const { info, shops, setShops } = useSite();
   // Square is only named once it can be connected here.
   const square = !!info?.square_available;
+  // Which face the page shows (see the top of this file). Until the server
+  // has answered, `ready` is false and neither face's buttons are drawn, so
+  // a demo site never flashes a sign-up button while it loads.
+  const ready = !!info;
+  const demo = !!info?.demo;
   // The allergen section always uses the ice cream shop: its flavors carry
   // the most allergens, dyes included. It follows taps on the demo phone.
   const allergenMenu = shownTo(shops.find((s) => s.key === 'ice_cream')?.menu);
-  useEffect(() => { document.title = 'Menu Control: change today’s menu from your phone, on every screen and your website'; }, []);
+  useEffect(() => {
+    document.title = demo
+      ? 'Menu Control: a free, open-source menu board for shops. Live demo'
+      : 'Menu Control: change today’s menu from your phone, on every screen and your website';
+  }, [demo]);
+  const navButton = 'whitespace-nowrap max-[420px]:px-3 max-[420px]:text-sm';
 
   return (
     <div className="min-h-dvh flex flex-col">
       <header className="flex items-center justify-between px-5 py-4 max-w-5xl w-full mx-auto">
         <span className="font-bold text-lg">Menu Control</span>
         <nav className="flex gap-2">
-          {signedIn ? <Link to="/app" className="btn btn-primary">Open your menu</Link> : (
+          {signedIn ? <Link to="/app" className="btn btn-primary">Open your menu</Link> : ready && (
             <>
-              <Link to="/login" className="btn btn-ghost whitespace-nowrap max-[420px]:px-3 max-[420px]:text-sm">Sign in</Link>
-              <Link to="/signup" className="btn btn-primary whitespace-nowrap max-[420px]:px-3 max-[420px]:text-sm">Get started</Link>
+              <Link to="/login" className={`btn btn-ghost ${navButton}`}>Sign in</Link>
+              {demo
+                ? <a href={SOURCE_URL} className={`btn btn-primary ${navButton}`}>Get it on GitHub</a>
+                : <Link to="/signup" className={`btn btn-primary ${navButton}`}>Get started</Link>}
             </>
           )}
         </nav>
@@ -306,14 +384,32 @@ export default function Landing() {
 
       <main className="flex-1">
         <section className="max-w-3xl mx-auto px-5 pt-10 pb-8 text-center">
+          {demo && (
+            <div className="inline-block text-xs font-bold uppercase tracking-widest rounded-full bg-ok/10 text-ok px-3 py-1 mb-5">
+              Free and open source
+            </div>
+          )}
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">Today’s specials, on every screen and your website. From your phone.</h1>
           <p className="mt-5 text-lg text-ink-soft">
             For shops whose offerings change from day to day. Tap what’s on today, what’s sold out and what’s coming soon,
             and the screens in your shop (any TV, monitor or projector with a web browser) and your website change with you.
             {square ? ' Keep your items in Square, or just in Menu Control.' : ''} No special hardware, no designer.
           </p>
-          {!signedIn && <Link to="/signup" className="btn btn-primary mt-7 text-lg px-6">Start with a sample menu</Link>}
-          {!signedIn && info?.signup_code_required && <p className="text-sm text-muted mt-3">Sign-up is by invitation while we get started.</p>}
+          {demo ? (
+            <>
+              {/* A demo site: where to get the software, and that this page is only a demo of it. */}
+              <a href={SOURCE_URL} className="btn btn-primary mt-7 text-lg px-6">Get it on GitHub</a>
+              <p className="text-sm text-muted mt-3">
+                This page is a live demo with made-up shops. To use Menu Control, you run your own
+                copy. <a href="#get-it" className="underline">What that takes</a>
+              </p>
+            </>
+          ) : ready && !signedIn && (
+            <>
+              <Link to="/signup" className="btn btn-primary mt-7 text-lg px-6">Start with a sample menu</Link>
+              {info.signup_code_required && <p className="text-sm text-muted mt-3">Sign-up is by invitation while we get started.</p>}
+            </>
+          )}
         </section>
 
         <LiveDemo shops={shops} setShops={setShops} />
@@ -372,13 +468,23 @@ export default function Landing() {
           ))}
         </section>
 
-        <Pricing signedIn={signedIn} square={square} />
+        {/* Last section: how to get it on a demo site, the plans anywhere else. */}
+        {demo ? <GetIt /> : ready && <Pricing signedIn={signedIn} square={square} />}
       </main>
 
       <footer className="text-center text-sm text-muted py-6 border-t border-line space-x-3">
         <span>Menu Control</span>
-        <Link to="/terms" className="underline">Terms</Link>
-        <Link to="/privacy" className="underline">Privacy</Link>
+        {demo ? (
+          <>
+            <span>Free and open source</span>
+            <a href={SOURCE_URL} className="underline">Source code on GitHub</a>
+          </>
+        ) : ready && (
+          <>
+            <Link to="/terms" className="underline">Terms</Link>
+            <Link to="/privacy" className="underline">Privacy</Link>
+          </>
+        )}
       </footer>
     </div>
   );

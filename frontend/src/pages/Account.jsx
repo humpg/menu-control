@@ -11,6 +11,8 @@ export default function Account() {
   const nav = useNavigate();
   const qc = useQueryClient();
   const { data: me } = useQuery({ queryKey: ['me'], queryFn: api.me });
+  // What kind of site this is, for the links at the foot of the page.
+  const { data: site } = useQuery({ queryKey: ['site-info'], queryFn: api.siteInfo, staleTime: 5 * 60_000 });
   const [pw, setPw] = useState('');
   const [name, setName] = useState('');
   const [error, setError] = useState('');
@@ -79,7 +81,10 @@ export default function Account() {
       </form>
       </>)}
 
-      <p className="text-sm text-muted"><Link to="/terms" className="underline">Terms</Link> · <Link to="/privacy" className="underline">Privacy</Link></p>
+      {/* The hosted service's terms. A demo site and a shop's own copy have none, so no links there. */}
+      {site && !site.demo && !site.one_shop && (
+        <p className="text-sm text-muted"><Link to="/terms" className="underline">Terms</Link> · <Link to="/privacy" className="underline">Privacy</Link></p>
+      )}
     </div>
   );
 }

@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.auth import (_DUMMY_HASH, _bearer, client_ip, current_user, hash_password,
                       login_limiter, signup_limiter, start_session, token_hash, verify_password)
-from app import access, billing, oneshop
+from app import access, billing, demo, oneshop
 from app.db import get_db
 from app.menu import TEMPLATE_ORDER, fill_from_template, store_out, template_list
 from app.models import AuthSession, Store, User
@@ -81,9 +81,11 @@ def site_info(request: Request, db: Session = Depends(get_db)):
     # sample shops are, since the pages that show them are shut to it.
     # one_shop / needs_setup: app/oneshop.py. A shop's own copy has no
     # sign-up code, and its first visitor sets it up.
+    # demo: app/demo.py. A demo site shows the software and where to get
+    # it, and offers no sign-up.
     shut = access.locked(request)
     return {"signup_code_required": bool(signup_code()) and not oneshop.on(),
-            "one_shop": oneshop.on(), "needs_setup": oneshop.needs_setup(db),
+            "one_shop": oneshop.on(), "needs_setup": oneshop.needs_setup(db), "demo": demo.on(),
             "sample_menu_id": None if shut else (sample_menu_id() or None),
             "samples": [] if shut else sample_list(), "square_available": square.configured(),
             "private": access.private(), "locked": shut}
@@ -122,6 +124,9 @@ def templates():
 def signup(data: SignUp, request: Request, db: Session = Depends(get_db)):
     if not signup_limiter.hit(client_ip(request)):
         raise HTTPException(429, "Too many sign-ups from here. Try again later.")
+    if demo.on():
+        # A demo site takes on no new shops, with or without a sign-up code.
+        raise HTTPException(403, "This site is a demo, so it isn't taking new shops.")
     if oneshop.on():
         # A shop's own copy: the first sign-up is its setup, and the only one.
         if not oneshop.needs_setup(db):

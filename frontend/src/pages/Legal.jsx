@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import { api } from '../lib/api';
 
 // DRAFT terms and privacy policy, written to match what the app does today
 // (what it stores, who hosts it, what the allergen filter is and isn't).
@@ -12,6 +14,12 @@ const P = {
 };
 
 function Page({ title, children }) {
+  // A demo site (backend app/demo.py) is not a service anyone signs up to,
+  // so it has no terms or privacy policy to show: these addresses go back
+  // to the demo. Nothing is drawn until the server has said which this is.
+  const { data: info, isLoading: asking } = useQuery({ queryKey: ['site-info'], queryFn: api.siteInfo });
+  if (asking) return null;
+  if (info?.demo) return <Navigate to="/" replace />;
   return (
     <div className="max-w-2xl mx-auto px-5 py-10">
       <Link to="/" className="font-bold">Menu Control</Link>

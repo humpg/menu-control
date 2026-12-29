@@ -9,7 +9,7 @@ export default function SignUp() {
   const nav = useNavigate();
   const qc = useQueryClient();
   const { data: templates = [] } = useQuery({ queryKey: ['templates'], queryFn: api.templates });
-  const { data: info } = useQuery({ queryKey: ['site-info'], queryFn: api.siteInfo });
+  const { data: info, isLoading: asking } = useQuery({ queryKey: ['site-info'], queryFn: api.siteInfo });
   const [form, setForm] = useState({ store_name: '', email: '', password: '', template: 'ice_cream', signup_code: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -34,6 +34,12 @@ export default function SignUp() {
   // setup, shown once. After that there is nothing to sign up for.
   const own = !!info?.one_shop;
   if (own && !info.needs_setup) return <Navigate to={session.get() ? '/app' : '/login'} replace />;
+
+  // A demo site (backend app/demo.py) takes no new shops, so this address
+  // goes back to the demo. The form waits for the server's answer first, so
+  // a demo site never shows it, even for a moment.
+  if (asking) return null;
+  if (info?.demo) return <Navigate to="/" replace />;
 
   return (
     <AuthCard title={own ? 'Set up your shop' : 'Set up your menu'}

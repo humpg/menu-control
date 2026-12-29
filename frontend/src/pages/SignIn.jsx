@@ -34,7 +34,12 @@ export default function SignIn() {
 
   return (
     <AuthCard title="Sign in"
-      footer={info?.one_shop ? null : <>New here? <Link to="/signup" className="underline">Set up a menu</Link></>}>
+      // Under the form: a way to sign up, where there is one. A shop's own
+      // copy has none. A demo site (backend app/demo.py) takes no new shops
+      // and says so. Nothing shows until the server has said which this is.
+      footer={!info || info.one_shop ? null
+        : info.demo ? <>This site is a demo, so it isn’t taking new shops. <Link to="/" className="underline">Back to the demo</Link></>
+        : <>New here? <Link to="/signup" className="underline">Set up a menu</Link></>}>
       <form onSubmit={submit} className="space-y-4">
         <label className="block">
           <span className="block text-sm font-semibold mb-1">Email</span>
