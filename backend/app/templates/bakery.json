@@ -1,0 +1,231 @@
+{
+  "key": "bakery",
+  "label": "Bakery",
+  "blurb": "Breads, pastries and cakes, with allergens marked.",
+  "theme": {
+    "primary": "#7A3B2E",
+    "accent": "#E8B04B",
+    "background": "#FFF9F0",
+    "text": "#3D2B25",
+    "heading_font": "merriweather",
+    "body_font": "carlito"
+  },
+  "sections": [
+    {
+      "name": "Today's Bakes",
+      "description": "Out of the oven this morning.",
+      "items": [
+        {
+          "name": "Pumpkin Bread",
+          "prices": [
+            {
+              "label": "Slice",
+              "amount": 4.0
+            },
+            {
+              "label": "Loaf",
+              "amount": 14.0
+            }
+          ],
+          "allergens": [
+            "milk",
+            "eggs",
+            "wheat"
+          ],
+          "featured": true
+        },
+        {
+          "name": "Cranberry Orange Scone",
+          "prices": [
+            {
+              "label": "",
+              "amount": 3.75
+            }
+          ],
+          "allergens": [
+            "milk",
+            "eggs",
+            "wheat"
+          ],
+          "featured": true
+        },
+        {
+          "name": "Apple Hand Pies",
+          "description": "Ready at 11.",
+          "prices": [
+            {
+              "label": "",
+              "amount": 4.5
+            }
+          ],
+          "allergens": [
+            "milk",
+            "wheat"
+          ],
+          "status": "coming_soon"
+        }
+      ]
+    },
+    {
+      "name": "Morning Pastries",
+      "items": [
+        {
+          "name": "Butter Croissant",
+          "prices": [
+            {
+              "label": "",
+              "amount": 3.75
+            }
+          ],
+          "allergens": [
+            "milk",
+            "wheat"
+          ]
+        },
+        {
+          "name": "Almond Croissant",
+          "prices": [
+            {
+              "label": "",
+              "amount": 4.5
+            }
+          ],
+          "allergens": [
+            "milk",
+            "wheat",
+            "tree_nuts",
+            "eggs"
+          ]
+        },
+        {
+          "name": "Blueberry Muffin",
+          "prices": [
+            {
+              "label": "",
+              "amount": 3.5
+            }
+          ],
+          "allergens": [
+            "milk",
+            "wheat",
+            "eggs"
+          ]
+        },
+        {
+          "name": "Cinnamon Roll",
+          "prices": [
+            {
+              "label": "",
+              "amount": 4.25
+            }
+          ],
+          "allergens": [
+            "milk",
+            "wheat",
+            "eggs"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Breads",
+      "items": [
+        {
+          "name": "Country Sourdough",
+          "prices": [
+            {
+              "label": "Half",
+              "amount": 5.0
+            },
+            {
+              "label": "Whole",
+              "amount": 9.0
+            }
+          ],
+          "allergens": [
+            "wheat"
+          ]
+        },
+        {
+          "name": "Seeded Rye",
+          "prices": [
+            {
+              "label": "",
+              "amount": 8.5
+            }
+          ],
+          "allergens": [
+            "wheat",
+            "sesame"
+          ]
+        },
+        {
+          "name": "Baguette",
+          "prices": [
+            {
+              "label": "",
+              "amount": 4.0
+            }
+          ],
+          "allergens": [
+            "wheat"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cakes & Cookies",
+      "items": [
+        {
+          "name": "Chocolate Chip Cookie",
+          "prices": [
+            {
+              "label": "",
+              "amount": 2.75
+            }
+          ],
+          "allergens": [
+            "milk",
+            "wheat",
+            "eggs",
+            "soy"
+          ]
+        },
+        {
+          "name": "Lemon Bar",
+          "prices": [
+            {
+              "label": "",
+              "amount": 3.5
+            }
+          ],
+          "allergens": [
+            "milk",
+            "wheat",
+            "eggs"
+          ]
+        },
+        {
+          "name": "Flourless Chocolate Cake",
+          "prices": [
+            {
+              "label": "Slice",
+              "amount": 6.0
+            },
+            {
+              "label": "Whole",
+              "amount": 42.0
+            }
+          ],
+          "tags": [
+            "GF"
+          ],
+          "allergens": [
+            "milk",
+            "eggs"
+          ]
+        }
+      ]
+    }
+  ]
+}

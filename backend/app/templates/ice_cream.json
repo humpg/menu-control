@@ -1,0 +1,234 @@
+{
+  "key": "ice_cream",
+  "label": "Ice cream shop",
+  "blurb": "Flavors, sundaes and cones, with dairy-free and sorbet sections.",
+  "theme": {
+    "primary": "#2C3D83",
+    "accent": "#F295BF",
+    "background": "#FBF7F0",
+    "text": "#3A3A48",
+    "heading_font": "lora",
+    "body_font": "nunito"
+  },
+  "sections": [
+    {
+      "name": "Today's Features",
+      "description": "Churned this morning. Here while they last.",
+      "items": [
+        {
+          "name": "Peach Cobbler",
+          "description": "Fresh peaches and cinnamon crumble.",
+          "allergens": [
+            "milk",
+            "wheat",
+            "gluten"
+          ],
+          "featured": true
+        },
+        {
+          "name": "Blackberry Lavender",
+          "description": "Swirled with blackberry jam.",
+          "allergens": [
+            "milk"
+          ],
+          "featured": true
+        },
+        {
+          "name": "Maple Bacon",
+          "description": "Back on Saturday.",
+          "allergens": [
+            "milk"
+          ],
+          "status": "coming_soon"
+        }
+      ]
+    },
+    {
+      "name": "Cones & Cups",
+      "description": "Any flavor, any way.",
+      "items": [
+        {
+          "name": "Kiddie",
+          "prices": [
+            {
+              "label": "",
+              "amount": 4.25
+            }
+          ]
+        },
+        {
+          "name": "Single",
+          "prices": [
+            {
+              "label": "",
+              "amount": 5.75
+            }
+          ]
+        },
+        {
+          "name": "Double",
+          "prices": [
+            {
+              "label": "",
+              "amount": 7.5
+            }
+          ]
+        },
+        {
+          "name": "Waffle cone",
+          "description": "Made fresh in the shop.",
+          "prices": [
+            {
+              "label": "add",
+              "amount": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Flavors",
+      "items": [
+        {
+          "name": "Vanilla Bean",
+          "allergens": [
+            "milk",
+            "eggs"
+          ]
+        },
+        {
+          "name": "Dark Chocolate",
+          "allergens": [
+            "milk",
+            "eggs"
+          ]
+        },
+        {
+          "name": "Fresh Strawberry",
+          "allergens": [
+            "milk"
+          ],
+          "tags": [
+            "Seasonal"
+          ]
+        },
+        {
+          "name": "Mint Chip",
+          "allergens": [
+            "milk",
+            "eggs",
+            "soy"
+          ]
+        },
+        {
+          "name": "Salted Caramel",
+          "allergens": [
+            "milk",
+            "eggs"
+          ]
+        },
+        {
+          "name": "Coffee Toffee",
+          "allergens": [
+            "milk",
+            "eggs",
+            "soy",
+            "tree_nuts"
+          ]
+        },
+        {
+          "name": "Cookie Dough",
+          "allergens": [
+            "milk",
+            "eggs",
+            "wheat",
+            "soy"
+          ]
+        },
+        {
+          "name": "Butter Pecan",
+          "allergens": [
+            "milk",
+            "eggs",
+            "tree_nuts"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dairy Free & Sorbets",
+      "items": [
+        {
+          "name": "Coconut Chocolate",
+          "tags": [
+            "Vegan"
+          ],
+          "allergens": [
+            "coconut"
+          ]
+        },
+        {
+          "name": "Raspberry Sorbet",
+          "tags": [
+            "Vegan",
+            "GF"
+          ]
+        },
+        {
+          "name": "Lemon Ice",
+          "tags": [
+            "Vegan",
+            "GF"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sundaes & Shakes",
+      "items": [
+        {
+          "name": "Hot Fudge Sundae",
+          "description": "Two scoops, hot fudge, whipped cream, cherry.",
+          "prices": [
+            {
+              "label": "",
+              "amount": 8.95
+            }
+          ],
+          "allergens": [
+            "milk",
+            "eggs"
+          ]
+        },
+        {
+          "name": "Milkshake",
+          "prices": [
+            {
+              "label": "Regular",
+              "amount": 7.25
+            },
+            {
+              "label": "Large",
+              "amount": 8.75
+            }
+          ],
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Root Beer Float",
+          "prices": [
+            {
+              "label": "",
+              "amount": 6.5
+            }
+          ],
+          "allergens": [
+            "milk"
+          ]
+        }
+      ]
+    }
+  ]
+}

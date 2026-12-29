@@ -1,0 +1,268 @@
+{
+  "key": "coffee",
+  "label": "Coffee shop",
+  "blurb": "Espresso, brewed coffee and tea, with sizes.",
+  "theme": {
+    "primary": "#3B2A20",
+    "accent": "#C8813A",
+    "background": "#F6F1EA",
+    "text": "#2E2622",
+    "heading_font": "playfair",
+    "body_font": "inter"
+  },
+  "sections": [
+    {
+      "name": "Today's Specials",
+      "items": [
+        {
+          "name": "Pumpkin Spice Latte",
+          "prices": [
+            {
+              "label": "12 oz",
+              "amount": 5.25
+            },
+            {
+              "label": "16 oz",
+              "amount": 5.75
+            }
+          ],
+          "tags": [
+            "Seasonal"
+          ],
+          "allergens": [
+            "milk"
+          ],
+          "featured": true
+        },
+        {
+          "name": "Honey Lavender Cold Brew",
+          "prices": [
+            {
+              "label": "",
+              "amount": 5.5
+            }
+          ],
+          "featured": true
+        },
+        {
+          "name": "Apple Cider Donut",
+          "prices": [
+            {
+              "label": "",
+              "amount": 3.25
+            }
+          ],
+          "allergens": [
+            "milk",
+            "eggs",
+            "wheat",
+            "gluten"
+          ]
+        },
+        {
+          "name": "Peppermint Mocha",
+          "description": "Starts December 1.",
+          "prices": [
+            {
+              "label": "12 oz",
+              "amount": 5.25
+            },
+            {
+              "label": "16 oz",
+              "amount": 5.75
+            }
+          ],
+          "allergens": [
+            "milk"
+          ],
+          "status": "coming_soon"
+        }
+      ]
+    },
+    {
+      "name": "Espresso",
+      "items": [
+        {
+          "name": "Espresso",
+          "prices": [
+            {
+              "label": "Single",
+              "amount": 3.0
+            },
+            {
+              "label": "Double",
+              "amount": 3.75
+            }
+          ]
+        },
+        {
+          "name": "Cappuccino",
+          "prices": [
+            {
+              "label": "8 oz",
+              "amount": 4.5
+            },
+            {
+              "label": "12 oz",
+              "amount": 5.25
+            }
+          ],
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Latte",
+          "prices": [
+            {
+              "label": "12 oz",
+              "amount": 5.0
+            },
+            {
+              "label": "16 oz",
+              "amount": 5.75
+            }
+          ],
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Maple Oat Latte",
+          "description": "House maple syrup, oat milk.",
+          "prices": [
+            {
+              "label": "12 oz",
+              "amount": 5.75
+            },
+            {
+              "label": "16 oz",
+              "amount": 6.5
+            }
+          ],
+          "tags": [
+            "Vegan"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Brewed",
+      "items": [
+        {
+          "name": "Drip Coffee",
+          "prices": [
+            {
+              "label": "12 oz",
+              "amount": 2.75
+            },
+            {
+              "label": "16 oz",
+              "amount": 3.25
+            }
+          ]
+        },
+        {
+          "name": "Cold Brew",
+          "prices": [
+            {
+              "label": "16 oz",
+              "amount": 4.75
+            }
+          ]
+        },
+        {
+          "name": "Pour Over",
+          "description": "Ask about today's single origin.",
+          "prices": [
+            {
+              "label": "",
+              "amount": 5.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tea & More",
+      "items": [
+        {
+          "name": "Chai Latte",
+          "prices": [
+            {
+              "label": "12 oz",
+              "amount": 5.0
+            },
+            {
+              "label": "16 oz",
+              "amount": 5.75
+            }
+          ],
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Matcha Latte",
+          "prices": [
+            {
+              "label": "12 oz",
+              "amount": 5.5
+            }
+          ],
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Hot Chocolate",
+          "prices": [
+            {
+              "label": "12 oz",
+              "amount": 4.25
+            }
+          ],
+          "allergens": [
+            "milk"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Add-ons",
+      "items": [
+        {
+          "name": "Extra shot",
+          "prices": [
+            {
+              "label": "",
+              "amount": 1.0
+            }
+          ]
+        },
+        {
+          "name": "Oat or almond milk",
+          "prices": [
+            {
+              "label": "",
+              "amount": 0.75
+            }
+          ],
+          "allergens": [
+            "tree_nuts"
+          ]
+        },
+        {
+          "name": "Syrup",
+          "description": "Vanilla, caramel, hazelnut.",
+          "prices": [
+            {
+              "label": "",
+              "amount": 0.75
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

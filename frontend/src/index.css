@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+/* The app's own look (the dashboard). A shop's theme only ever reaches its
+   TVs and website menu, never these screens. */
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-ink: #1F2A44;
+  --color-ink-soft: #4B5568;
+  --color-muted: #6B7280;
+  --color-line: #E5E3DC;
+  --color-paper: #FAFAF7;
+  --color-brand: #E4572E;
+  --color-brand-deep: #C2431E;
+  --color-ok: #2F8F5B;
+  --color-warn: #B7791F;
+  --color-soon: #2B6CB0;
+  --radius-card: 14px;
+}
+
+/* In the base layer, under Tailwind's utilities. Outside any layer, the
+   `font: inherit` below beat every text-size utility on a button. */
+@layer base {
+  html, body { background: var(--color-paper); color: var(--color-ink); }
+  /* Stop phone browsers enlarging text they think is too small: the sizes
+     here are chosen on purpose (the front page's demo phone most of all). */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  button, input, select, textarea { font: inherit; }
+  :focus-visible { outline: 3px solid color-mix(in oklab, var(--color-brand) 55%, white); outline-offset: 2px; }
+}
+
+@keyframes mb-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* In the components layer so Tailwind utilities (pl-6, w-28…) can still
+   override them on a single element. */
+@layer components {
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    background: white;
+    border-radius: 10px;
+    padding: 0.65rem 0.8rem;
+  }
+  .field:focus { border-color: var(--color-ink); outline: none; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    border-radius: 10px; padding: 0.6rem 1rem; font-weight: 600;
+    min-height: 44px;
+  }
+  .btn-primary { background: var(--color-ink); color: white; }
+  .btn-primary:disabled { opacity: 0.5; }
+  .btn-ghost { background: transparent; color: var(--color-ink); border: 1px solid var(--color-line); }
+  .btn-danger { background: transparent; color: #B42318; border: 1px solid #F3C5C0; }
+}

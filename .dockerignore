@@ -1,0 +1,12 @@
+.git
+**/node_modules
+**/.venv
+**/__pycache__
+**/*.pyc
+backend/static
+backend/data
+**/*.db
+**/*.db-*
+*.local.md
+.claude
+sample-site

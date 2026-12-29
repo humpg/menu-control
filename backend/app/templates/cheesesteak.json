@@ -1,0 +1,349 @@
+{
+  "key": "cheesesteak",
+  "label": "Cheesesteaks & sandwiches",
+  "blurb": "Steaks, hoagies and sides, with sizes and add-ons.",
+  "theme": {
+    "primary": "#8E1B1B",
+    "accent": "#E8A317",
+    "background": "#FFF8EE",
+    "text": "#2B2420",
+    "heading_font": "montserrat",
+    "body_font": "inter"
+  },
+  "sections": [
+    {
+      "name": "Today's Specials",
+      "items": [
+        {
+          "name": "Buffalo Chicken Cheesesteak",
+          "description": "Hot sauce and blue cheese on a seeded roll.",
+          "prices": [
+            {
+              "label": "8\"",
+              "amount": 11.5
+            },
+            {
+              "label": "12\"",
+              "amount": 15.5
+            }
+          ],
+          "allergens": [
+            "milk",
+            "wheat",
+            "sesame"
+          ],
+          "featured": true
+        },
+        {
+          "name": "Crab Fries",
+          "description": "Crab-spice seasoning, cheese sauce on the side.",
+          "prices": [
+            {
+              "label": "",
+              "amount": 7.5
+            }
+          ],
+          "allergens": [
+            "milk"
+          ],
+          "featured": true
+        },
+        {
+          "name": "Pork Roll, Egg & Cheese",
+          "description": "Saturday mornings.",
+          "prices": [
+            {
+              "label": "",
+              "amount": 8.0
+            }
+          ],
+          "allergens": [
+            "milk",
+            "eggs",
+            "wheat"
+          ],
+          "status": "coming_soon"
+        }
+      ]
+    },
+    {
+      "name": "Cheesesteaks",
+      "description": "On a fresh-baked roll. Whiz, American or provolone, wit or witout onions.",
+      "items": [
+        {
+          "name": "Classic Cheesesteak",
+          "prices": [
+            {
+              "label": "8\"",
+              "amount": 10.5
+            },
+            {
+              "label": "12\"",
+              "amount": 14.5
+            }
+          ],
+          "allergens": [
+            "milk",
+            "wheat"
+          ]
+        },
+        {
+          "name": "Chicken Cheesesteak",
+          "prices": [
+            {
+              "label": "8\"",
+              "amount": 10.5
+            },
+            {
+              "label": "12\"",
+              "amount": 14.5
+            }
+          ],
+          "allergens": [
+            "milk",
+            "wheat"
+          ]
+        },
+        {
+          "name": "Mushroom Cheesesteak",
+          "description": "Sautéed mushrooms and onions.",
+          "prices": [
+            {
+              "label": "8\"",
+              "amount": 11.25
+            },
+            {
+              "label": "12\"",
+              "amount": 15.25
+            }
+          ],
+          "allergens": [
+            "milk",
+            "wheat"
+          ]
+        },
+        {
+          "name": "Pizza Steak",
+          "description": "Red gravy and melted provolone.",
+          "prices": [
+            {
+              "label": "8\"",
+              "amount": 11.25
+            },
+            {
+              "label": "12\"",
+              "amount": 15.25
+            }
+          ],
+          "allergens": [
+            "milk",
+            "wheat"
+          ]
+        },
+        {
+          "name": "Cheesesteak Hoagie",
+          "description": "Lettuce, tomato and mayo.",
+          "prices": [
+            {
+              "label": "8\"",
+              "amount": 11.25
+            },
+            {
+              "label": "12\"",
+              "amount": 15.25
+            }
+          ],
+          "allergens": [
+            "milk",
+            "wheat",
+            "eggs"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hoagies & Pork",
+      "items": [
+        {
+          "name": "Roast Pork Italian",
+          "description": "Sharp provolone and garlicky greens.",
+          "prices": [
+            {
+              "label": "8\"",
+              "amount": 12.0
+            },
+            {
+              "label": "12\"",
+              "amount": 16.0
+            }
+          ],
+          "allergens": [
+            "milk",
+            "wheat"
+          ],
+          "tags": [
+            "Local favorite"
+          ]
+        },
+        {
+          "name": "Italian Hoagie",
+          "description": "Capicola, salami, provolone, oil and oregano.",
+          "prices": [
+            {
+              "label": "8\"",
+              "amount": 10.75
+            },
+            {
+              "label": "12\"",
+              "amount": 14.75
+            }
+          ],
+          "allergens": [
+            "milk",
+            "wheat"
+          ]
+        },
+        {
+          "name": "Turkey Hoagie",
+          "prices": [
+            {
+              "label": "8\"",
+              "amount": 10.25
+            },
+            {
+              "label": "12\"",
+              "amount": 14.25
+            }
+          ],
+          "allergens": [
+            "milk",
+            "wheat"
+          ]
+        },
+        {
+          "name": "Veggie Hoagie",
+          "description": "Peppers, onions, mushrooms and provolone.",
+          "prices": [
+            {
+              "label": "8\"",
+              "amount": 9.75
+            },
+            {
+              "label": "12\"",
+              "amount": 13.75
+            }
+          ],
+          "tags": [
+            "Vegetarian"
+          ],
+          "allergens": [
+            "milk",
+            "wheat"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sides",
+      "items": [
+        {
+          "name": "Fries",
+          "prices": [
+            {
+              "label": "Regular",
+              "amount": 4.0
+            },
+            {
+              "label": "Large",
+              "amount": 6.0
+            }
+          ]
+        },
+        {
+          "name": "Cheese Fries",
+          "description": "Topped with Whiz.",
+          "prices": [
+            {
+              "label": "Regular",
+              "amount": 5.5
+            },
+            {
+              "label": "Large",
+              "amount": 7.5
+            }
+          ],
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Onion Rings",
+          "prices": [
+            {
+              "label": "",
+              "amount": 5.75
+            }
+          ],
+          "allergens": [
+            "wheat",
+            "milk",
+            "eggs"
+          ]
+        },
+        {
+          "name": "Long Hots",
+          "description": "Fried hot peppers.",
+          "prices": [
+            {
+              "label": "",
+              "amount": 2.5
+            }
+          ],
+          "tags": [
+            "Spicy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Drinks & Water Ice",
+      "items": [
+        {
+          "name": "Fountain Soda",
+          "prices": [
+            {
+              "label": "",
+              "amount": 2.75
+            }
+          ]
+        },
+        {
+          "name": "Birch Beer",
+          "prices": [
+            {
+              "label": "",
+              "amount": 3.25
+            }
+          ]
+        },
+        {
+          "name": "Water Ice",
+          "description": "Cherry, lemon or mango.",
+          "prices": [
+            {
+              "label": "Small",
+              "amount": 3.5
+            },
+            {
+              "label": "Large",
+              "amount": 5.0
+            }
+          ],
+          "tags": [
+            "Vegan"
+          ]
+        }
+      ]
+    }
+  ]
+}

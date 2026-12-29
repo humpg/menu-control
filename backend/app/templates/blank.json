@@ -1,0 +1,10 @@
+{
+  "key": "blank",
+  "label": "Start from scratch",
+  "blurb": "One empty section to build your own menu.",
+  "theme": {"primary": "#1F2A44", "accent": "#E4572E", "background": "#FAFAF7", "text": "#2A2A2A",
+            "heading_font": "inter", "body_font": "inter"},
+  "sections": [
+    {"name": "Menu", "items": []}
+  ]
+}
